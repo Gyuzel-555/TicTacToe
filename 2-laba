@@ -1,1 +1,53 @@
+using System;
 
+namespace Lab2
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Random rnd = new Random();
+            int strength, agility, intellect, health;
+            
+            strength = rnd.Next(1, 11);
+            agility = rnd.Next(1, 11);
+            intellect = rnd.Next(1, 11);
+            health = rnd.Next(1, 11);
+
+            int totalSum = strength + agility + intellect + health;
+
+              if (totalSum < 20)
+            {
+                int randomStat = rnd.Next(0, 4); 
+                switch (randomStat)
+                {
+                    case 0: strength += 3; break;
+                    case 1: agility += 3; break;
+                    case 2: intellect += 3; break;
+                    case 3: health += 3; break;
+                }
+                totalSum = strength + agility + intellect + health; 
+            }
+            
+            int maxStat = Math.Max(strength, Math.Max(intellect, agility));
+            string heroClass;
+        if (strength > 25){ 
+            heroClass = "Воин";
+        }else if (intellect > 25){
+            heroClass = "Маг";
+        }else if (agility > 25){
+            heroClass = "Разбойник";
+        }else{
+            heroClass = "Бродяга";   
+        }
+            
+            Console.WriteLine("КАРТОЧКА ПЕРСОНАЖА");
+            Console.WriteLine($"Класс: {heroClass}");
+            Console.WriteLine($"Сила: {strength}");
+            Console.WriteLine($"Ловкость: {agility}");
+            Console.WriteLine($"Интеллект: {intellect}");
+            Console.WriteLine($"Здоровье: {health}");
+            Console.WriteLine($"Сумма хар-к: {totalSum}");
+        }
+    }
+} 

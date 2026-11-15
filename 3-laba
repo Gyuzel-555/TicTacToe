@@ -1,1 +1,71 @@
+using System;
 
+class Program
+{
+    static string secretWord;     
+    static char[] hiddenWord;
+
+    static void Main()
+    {
+        string[] words = { "сон", "стол", "книга", "молоко", "черешня", "клубника", "смородина", "маркиз", "форточка", "море" };
+        Random rnd = new Random();
+        secretWord = words[rnd.Next(words.Length)];
+        hiddenWord = new char[secretWord.Length];
+        for (int i = 0; i < hiddenWord.Length; i++)
+        {
+            hiddenWord[i] = '_';
+        }
+
+        int attempts = 7;   
+        bool win = false;
+        while (attempts > 0)
+        {
+            Console.Write("Слово: ");
+            for (int i = 0; i < hiddenWord.Length; i++)
+            {
+                Console.Write(hiddenWord[i] + " ");
+            }
+            Console.WriteLine();
+            win = true;
+            for (int i = 0; i < hiddenWord.Length; i++)
+            {
+                if (hiddenWord[i] == '_') win = false;
+            }
+            if (win) break;
+            Console.Write("Введите букву: ");
+            char letter = char.ToLower(Console.ReadLine()[0]);
+            bool found = TryGuessLetter(letter);
+            if (found == false)
+            {
+                attempts--;
+                Console.WriteLine("Нет такой буквы! Осталось: " + attempts);
+
+                if (attempts == 6) Console.WriteLine("  |\n  |\n ");
+                if (attempts == 5) Console.WriteLine("  |\n  |\n  |");
+                if (attempts == 4) Console.WriteLine("  |\n  |\n  O");
+                if (attempts == 3) Console.WriteLine("  |\n  |\n  O\n  |");
+                if (attempts == 2) Console.WriteLine("  |\n  |\n  O\n /|");
+                if (attempts == 1) Console.WriteLine("  |\n  |\n  O\n /|\\");
+                if (attempts == 0) Console.WriteLine("  |\n  |\n  O\n /|\\\n / \\");            
+            }
+            Console.WriteLine();
+        }
+        if (win)
+            Console.WriteLine("Ты победил! Слово: " + secretWord);
+        else
+            Console.WriteLine("Ты проиграл! Слово было: " + secretWord);
+    }
+    static bool TryGuessLetter(char letter)
+    {
+        bool found = false;
+        for (int i = 0; i < secretWord.Length; i++)
+        {
+            if (secretWord[i] == letter)
+            {
+                hiddenWord[i] = letter;
+                found = true;
+            }
+        }
+        return found;
+    }
+}

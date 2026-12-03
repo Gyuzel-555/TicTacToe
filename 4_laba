@@ -1,0 +1,80 @@
+using System;
+
+class Ingredient {
+public string Name;
+public string Type;
+public int Rarity;
+
+public Ingredient(string name, string type, int rarity) {
+        Name = name;
+        Type = type;
+        Rarity = rarity;
+    }
+}
+
+class Potion {
+public string Name;
+public string Effect;
+public int Power;
+
+public Potion(string name, string effect, int power) {
+        Name = name;
+        Effect = effect;
+        Power = power;
+    }
+
+public void Show() =>Console.WriteLine($"Сварено: {Name} | Эффект: {Effect} | Сила: {Power}");
+}
+
+class Alchemist {
+public Potion Brew(Ingredient[] ingredients) {
+if (ingredients == null || ingredients.Length< 2) {
+Console.WriteLine("Ошибка: нужно минимум 2 ингредиента!");
+return null;
+        }
+
+int herbs = 0, mushrooms = 0, roots = 0;
+foreach (var i in ingredients) {
+if (i.Type == "Трава") herbs++;
+else if (i.Type == "Гриб") mushrooms++;
+else if (i.Type == "Корень") roots++;
+        }
+
+if (herbs == 2) return new Potion("Лечебное зелье", "Лечение", 30);
+if (mushrooms == 2) return new Potion("Ядовитое зелье", "Урон", 40);
+if (herbs == 1 && roots == 1) return new Potion("Зелье маны", "Мана", 25);
+
+Console.WriteLine("Рецепт не найден — котёлочек молчит...");
+return null;
+    }
+}
+
+class Program {
+static void Main() {
+var alchemist = new Alchemist();
+
+Console.Write("Сколько ингредиентов (минимум 2): ");
+int count = int.Parse(Console.ReadLine());
+if (count < 2) count = 2;
+
+var ingredients = new Ingredient[count];
+for (int 2i = 0; i < count; i++) {
+Console.Write($"Название ингредиента {i + 1}: ");
+string name = Console.ReadLine();
+string type = "";
+while (type != "Трава" && type != "Гриб" && type != "Корень") {
+Console.Write("Тип (Трава/Гриб/Корень): ");
+type = Console.ReadLine().Trim();
+            }
+int rarity = 0;
+while (rarity < 1 || rarity > 9) {
+Console.Write("Редкость (1–9): ");
+int.TryParse(Console.ReadLine(), out rarity);
+            }
+ingredients[i] = new Ingredient(name, type, rarity);
+        }
+Console.WriteLine("\n Варим зелье ");
+var potion = alchemist.Brew(ingredients);
+potion?.Show();
+    }
+}
